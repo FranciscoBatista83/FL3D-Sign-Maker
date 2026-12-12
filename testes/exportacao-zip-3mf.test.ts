@@ -46,7 +46,7 @@ describe('Exportação 3MF e pacote ZIP completo', () => {
   const fonte = carregarFonteTeste();
 
   it('gera ZIP válido contendo 3MF, 3 STLs e LEIA-ME.txt com nomes sanitizados', async () => {
-    const parametros = { ...VALORES_INICIAIS, texto: '@FL3DSignMaker' };
+    const parametros = { ...VALORES_INICIAIS, texto: '@FL3D.Studio' };
     const resultado = await gerarLetreiro(fonte, parametros);
 
     const pacote = await gerarPacoteZip({
@@ -56,28 +56,28 @@ describe('Exportação 3MF e pacote ZIP completo', () => {
       dataGeracao: new Date('2026-12-12T12:00:00Z'),
     });
 
-    expect(pacote.nomeArquivo).toBe('fl3dsignmaker-pacote-completo.zip');
+    expect(pacote.nomeArquivo).toBe('fl3dstudio-pacote-completo.zip');
 
     const zip = await JSZip.loadAsync(pacote.conteudo);
     const nomesNoZip = Object.keys(zip.files).sort();
 
     expect(nomesNoZip).toEqual([
       'LEIA-ME.txt',
-      'fl3dsignmaker-01-base.stl',
-      'fl3dsignmaker-02-contorno.stl',
-      'fl3dsignmaker-03-texto.stl',
-      'fl3dsignmaker.3mf',
+      'fl3dstudio-01-base.stl',
+      'fl3dstudio-02-contorno.stl',
+      'fl3dstudio-03-texto.stl',
+      'fl3dstudio.3mf',
     ]);
 
     const leiaMe = await zip.file('LEIA-ME.txt')!.async('string');
-    expect(leiaMe).toContain('@FL3DSignMaker');
+    expect(leiaMe).toContain('@FL3D.Studio');
     expect(leiaMe).toContain('Bambu Studio');
     expect(leiaMe).toContain('200 mm');
     expect(leiaMe).toContain('#F8B4D1');
   });
 
   it('mantém as dimensões esperadas, largura exata e 3 objetos nomeados dentro do 3MF no ZIP', async () => {
-    const parametros = { ...VALORES_INICIAIS, texto: '@FL3DSignMaker', larguraTotalMm: 180 };
+    const parametros = { ...VALORES_INICIAIS, texto: '@FL3D.Studio', larguraTotalMm: 180 };
     const resultado = await gerarLetreiro(fonte, parametros);
     const pacote = await gerarPacoteZip({
       resultado,
@@ -86,9 +86,9 @@ describe('Exportação 3MF e pacote ZIP completo', () => {
     });
 
     const zip = await JSZip.loadAsync(pacote.conteudo);
-    const stlBase = await zip.file('fl3dsignmaker-01-base.stl')!.async('uint8array');
-    const stlContorno = await zip.file('fl3dsignmaker-02-contorno.stl')!.async('uint8array');
-    const stlTexto = await zip.file('fl3dsignmaker-03-texto.stl')!.async('uint8array');
+    const stlBase = await zip.file('fl3dstudio-01-base.stl')!.async('uint8array');
+    const stlContorno = await zip.file('fl3dstudio-02-contorno.stl')!.async('uint8array');
+    const stlTexto = await zip.file('fl3dstudio-03-texto.stl')!.async('uint8array');
 
     const infoBase = medirLarguraEIntervaloZStl(stlBase);
     const infoContorno = medirLarguraEIntervaloZStl(stlContorno);
@@ -102,7 +102,7 @@ describe('Exportação 3MF e pacote ZIP completo', () => {
     expect(infoTexto.minZ).toBeCloseTo(6, 3);
     expect(infoTexto.maxZ).toBeCloseTo(10, 3);
 
-    const bytes3mf = await zip.file('fl3dsignmaker.3mf')!.async('uint8array');
+    const bytes3mf = await zip.file('fl3dstudio.3mf')!.async('uint8array');
     const zip3mf = await JSZip.loadAsync(bytes3mf);
 
     expect(zip3mf.file('[Content_Types].xml')).toBeTruthy();
@@ -119,7 +119,7 @@ describe('Exportação 3MF e pacote ZIP completo', () => {
   });
 
   it('gerar o pacote ZIP não altera os parâmetros nem a geometria da prévia', async () => {
-    const parametros = { ...VALORES_INICIAIS, texto: '@FL3DSignMaker' };
+    const parametros = { ...VALORES_INICIAIS, texto: '@FL3D.Studio' };
     const copiaParametros = structuredClone(parametros);
     const resultado = await gerarLetreiro(fonte, parametros);
 

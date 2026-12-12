@@ -94,7 +94,7 @@ describe('Fontes adicionais (.ttf, .otf, PC e IndexedDB)', () => {
     expect(nomeReal).toContain('Varela Round');
     const resultado = await gerarLetreiro(fonte, {
       ...VALORES_INICIAIS,
-      texto: '@FL3DSignMaker',
+      texto: '@FL3D.Studio',
     });
     expect(resultado.malhas3D.base.quantidadeTriangulos).toBeGreaterThan(0);
     expect(Math.abs(resultado.dimensoesFinais.larguraMm - 200)).toBeLessThanOrEqual(0.1);

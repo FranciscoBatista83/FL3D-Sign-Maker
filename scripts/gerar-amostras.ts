@@ -5,7 +5,7 @@ import { exportarTresCamadasStl } from '../src/exportacao/exportar-stl';
 import { carregarFonteDeBuffer } from '../src/fonte/carregar-fonte';
 import { gerarLetreiro } from '../src/geometria/gerar-camadas';
 
-const TEXTOS_AMOSTRA = ['@FL3DSignMaker', 'João', 'Açúcar', 'coração'];
+const TEXTOS_AMOSTRA = ['@FL3D.Studio', 'João', 'Açúcar', 'coração'];
 
 async function executar(): Promise<void> {
   const caminhoFonte = resolve(process.cwd(), 'public/fontes/Poppins-Bold.ttf');

@@ -12,5 +12,5 @@ Cada texto gera três arquivos binários em milímetros com a mesma origem `(0, 
 - `<texto>-02-contorno.stl` (`Z = 3..6 mm`)
 - `<texto>-03-texto.stl` (`Z = 6..10 mm`)
 
-Textos gerados por padrão: `@FL3DSignMaker`, `João`, `Açúcar` e `coração`.
+Textos gerados por padrão: `@FL3D.Studio`, `João`, `Açúcar` e `coração`.
 Os `.stl` são ignorados no Git pelo `.gitignore` e podem ser recriados a qualquer momento com o script acima.

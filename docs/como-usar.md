@@ -16,7 +16,7 @@ Ou, se a versão compilada já estiver pronta, execute `npm run preview`. Depois
 
 No painel **Controles do Letreiro**, à esquerda:
 
-1. **Texto do letreiro**: digite exatamente o que o cliente pediu (por exemplo `@FL3DSignMaker`).
+1. **Texto do letreiro**: digite exatamente o que o cliente pediu (por exemplo `@FL3D.Studio`).
 2. **Fonte**: escolha entre **Poppins** (padrão) e **Varela Round**, clique em **Adicionar fonte do computador** (ou arraste um `.ttf`/`.otf` na área pontilhada), ou clique em **Usar fontes instaladas no PC** quando o navegador oferecer essa opção.
    - As fontes adicionadas ficam salvas localmente no próprio navegador (IndexedDB) para reaparecerem ao reabrir o programa.
    - Você pode remover a fonte selecionada em **Remover fonte** ou apagar todas em **Limpar fontes salvas** (as fontes padrão do projeto nunca são apagadas).

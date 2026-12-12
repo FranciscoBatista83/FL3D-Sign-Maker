@@ -16,13 +16,13 @@ function carregarFonteTeste() {
 
 describe('Exportação STL binária e nomes de arquivo', () => {
   it('sanitiza textos com arroba, acentos, cedilha e espaços', () => {
-    expect(sanitizarTextoParaArquivo('@FL3DSignMaker')).toBe('fl3dsignmaker');
+    expect(sanitizarTextoParaArquivo('@FL3D.Studio')).toBe('fl3dstudio');
     expect(sanitizarTextoParaArquivo('João')).toBe('joao');
     expect(sanitizarTextoParaArquivo('Açúcar')).toBe('acucar');
     expect(sanitizarTextoParaArquivo('coração')).toBe('coracao');
-    expect(gerarNomeArquivoStl('@FL3DSignMaker', 'base')).toBe('fl3dsignmaker-01-base.stl');
-    expect(gerarNomeArquivoStl('@FL3DSignMaker', 'contorno')).toBe('fl3dsignmaker-02-contorno.stl');
-    expect(gerarNomeArquivoStl('@FL3DSignMaker', 'texto')).toBe('fl3dsignmaker-03-texto.stl');
+    expect(gerarNomeArquivoStl('@FL3D.Studio', 'base')).toBe('fl3dstudio-01-base.stl');
+    expect(gerarNomeArquivoStl('@FL3D.Studio', 'contorno')).toBe('fl3dstudio-02-contorno.stl');
+    expect(gerarNomeArquivoStl('@FL3D.Studio', 'texto')).toBe('fl3dstudio-03-texto.stl');
   });
 
   it('gera 3 arquivos STL binários válidos com contagem exata de triângulos e dimensões esperadas', async () => {
@@ -32,9 +32,9 @@ describe('Exportação STL binária e nomes de arquivo', () => {
 
     expect(arquivos).toHaveLength(3);
     expect(arquivos.map((a) => a.nomeArquivo)).toEqual([
-      'fl3dsignmaker-01-base.stl',
-      'fl3dsignmaker-02-contorno.stl',
-      'fl3dsignmaker-03-texto.stl',
+      'fl3dstudio-01-base.stl',
+      'fl3dstudio-02-contorno.stl',
+      'fl3dstudio-03-texto.stl',
     ]);
 
     for (const arquivo of arquivos) {

@@ -212,7 +212,7 @@ describe('Motor de geometria 2,5D', () => {
   });
 
   it('gera geometria válida para acentos, cedilha e texto misto', async () => {
-    for (const texto of ['João', 'Açúcar', 'coração', 'FL3D', '@FL3DSignMaker']) {
+    for (const texto of ['João', 'Açúcar', 'coração', 'FL3D', '@FL3D.Studio']) {
       const resultado = await gerarLetreiro(fonte, { ...VALORES_INICIAIS, texto });
       verificarMalhaFechadaEValida(resultado.malhas3D.base);
       verificarMalhaFechadaEValida(resultado.malhas3D.contorno);

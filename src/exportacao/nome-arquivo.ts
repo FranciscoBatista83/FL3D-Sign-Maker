@@ -8,7 +8,7 @@ const SUFIXOS_CAMADA: Record<NomeCamada, string> = {
 
 /**
  * Converte o texto do letreiro em um prefixo seguro para nomes de arquivos no Windows, macOS e Linux.
- * Exemplos: "@FL3DSignMaker" -> "fl3dsignmaker", "João" -> "joao", "Açúcar" -> "acucar".
+ * Exemplos: "@FL3D.Studio" -> "fl3dstudio", "João" -> "joao", "Açúcar" -> "acucar".
  */
 export function sanitizarTextoParaArquivo(texto: string): string {
   const semAcentos = texto

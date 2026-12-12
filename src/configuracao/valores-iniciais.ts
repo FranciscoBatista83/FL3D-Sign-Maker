@@ -16,7 +16,7 @@ export const FONTES_EMBUTIDAS: readonly FonteEmbutida[] = [
 ] as const;
 
 export const VALORES_INICIAIS: ParametrosLetreiro = {
-  texto: '@FL3DSignMaker',
+  texto: '@FL3D.Studio',
   fonteId: 'poppins-bold',
   larguraTotalMm: 200,
   distanciaContornoMm: 3,

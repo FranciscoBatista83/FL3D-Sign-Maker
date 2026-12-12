@@ -1,6 +1,6 @@
 # FL3D Sign Maker
 
-Ferramenta de produção da **FL3D Studio** para transformar um texto personalizado (como `@FL3DSignMaker`, `João`, `Açúcar` ou `coração`) em um letreiro 3D paramétrico com três camadas alinhadas, pronto para impressão colorida no **Bambu Studio**.
+Ferramenta de produção da **FL3D Studio** para transformar um texto personalizado (como `@FL3D.Studio`, `João`, `Açúcar` ou `coração`) em um letreiro 3D paramétrico com três camadas alinhadas, pronto para impressão colorida no **Bambu Studio**.
 
 Funciona **100% offline** depois de instalar as dependências locais e compilar: não usa internet, fontes externas, CDNs ou modelagem manual em CAD.
 
@@ -41,11 +41,11 @@ npm run dev
 4. Digite o texto do cliente, ajuste a largura total em milímetros e as espessuras se desejar.
 5. Confira a prévia 3D e clique em **Exportar arquivos para impressão**.
 
-Os arquivos baixados virão nomeados com o texto sanitizado, por exemplo para `@FL3DSignMaker`:
+Os arquivos baixados virão nomeados com o texto sanitizado, por exemplo para `@FL3D.Studio`:
 
-- Pacote completo: `fl3dsignmaker-pacote-completo.zip` (contendo `fl3dsignmaker.3mf`, `fl3dsignmaker-01-base.stl`, `fl3dsignmaker-02-contorno.stl`, `fl3dsignmaker-03-texto.stl` e `LEIA-ME.txt`)
-- STL separados: `fl3dsignmaker-01-base.stl`, `fl3dsignmaker-02-contorno.stl` e `fl3dsignmaker-03-texto.stl`
-- Somente 3MF: `fl3dsignmaker.3mf`
+- Pacote completo: `fl3dstudio-pacote-completo.zip` (contendo `fl3dstudio.3mf`, `fl3dstudio-01-base.stl`, `fl3dstudio-02-contorno.stl`, `fl3dstudio-03-texto.stl` e `LEIA-ME.txt`)
+- STL separados: `fl3dstudio-01-base.stl`, `fl3dstudio-02-contorno.stl` e `fl3dstudio-03-texto.stl`
+- Somente 3MF: `fl3dstudio.3mf`
 
 ## Comandos principais
 
