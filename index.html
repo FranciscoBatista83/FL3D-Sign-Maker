@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FL3D Sign Maker</title>
+  </head>
+  <body>
+    <div class="aplicacao-shell">
+      <header class="cabecalho">
+        <div class="marca">
+          <span class="marca-icone" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z" />
+              <path d="M12 22V12" />
+              <path d="m20 6.5-8 5.5-8-5.5" />
+            </svg>
+          </span>
+          <h1 class="marca-titulo">FL3D Sign Maker</h1>
+        </div>
+        <div class="cabecalho-acoes">
+          <button
+            type="button"
+            id="botao-ajuda"
+            class="botao-icone"
+            title="Como usar o gerador"
+            aria-label="Ajuda rápida"
+          >
+            ?
+          </button>
+        </div>
+      </header>
+
+      <main class="conteudo-principal">
+        <aside class="coluna-controles" aria-label="Controles do letreiro">
+          <section class="cartao">
+            <h2 class="titulo-cartao">
+              <span class="icone-roxo" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"
+                  />
+                  <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
+                </svg>
+              </span>
+              Controles do Letreiro
+            </h2>
+
+            <div class="grupo-campo-vertical">
+              <label class="rotulo" for="campo-texto">Texto do letreiro</label>
+              <input
+                id="campo-texto"
+                type="text"
+                class="entrada-texto"
+                placeholder="Ex.: @FL3DSignMaker"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="grupo-campo-vertical">
+              <label class="rotulo" for="campo-fonte">Fonte</label>
+              <select id="campo-fonte" class="entrada-select"></select>
+              <div class="acoes-fonte">
+                <button
+                  type="button"
+                  id="botao-carregar-fonte"
+                  class="botao-secundario"
+                  title="Adicionar arquivo de fonte .ttf ou .otf baixado no computador"
+                >
+                  Adicionar fonte do computador
+                </button>
+                <button
+                  type="button"
+                  id="botao-fontes-pc"
+                  class="botao-secundario botao-lilac-suave"
+                  title="Listar fontes já instaladas neste computador (com permissão do navegador)"
+                >
+                  Usar fontes instaladas no PC
+                </button>
+                <input id="input-arquivo-fonte" type="file" accept=".ttf,.otf" hidden />
+              </div>
+              <div id="zona-soltar-fonte" class="zona-soltar-fonte">
+                Arraste um arquivo <code>.ttf</code> ou <code>.otf</code> aqui
+              </div>
+              <div id="aviso-fontes-pc-indisponivel" class="texto-apoio-fonte" hidden>
+                Este navegador não permitiu listar as fontes instaladas. Você ainda pode adicionar
+                um arquivo .ttf ou .otf baixado.
+              </div>
+              <div id="acoes-fontes-salvas" class="acoes-fontes-salvas" hidden>
+                <button type="button" id="botao-remover-fonte" class="botao-texto-acao">
+                  Remover fonte
+                </button>
+                <button type="button" id="botao-limpar-fontes" class="botao-texto-acao">
+                  Limpar fontes salvas
+                </button>
+              </div>
+              <p class="aviso-licenca-fonte">
+                Você é responsável por usar fontes com licença adequada para venda.
+              </p>
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="campo-largura">Largura total (mm)</label>
+              <div class="grupo-unidade">
+                <input
+                  id="campo-largura"
+                  type="number"
+                  class="entrada-numero"
+                  min="30"
+                  max="1000"
+                  step="1"
+                />
+                <span class="sufixo-unidade">mm</span>
+              </div>
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="campo-distancia-contorno"
+                >Distância do contorno (mm)</label
+              >
+              <input
+                id="campo-distancia-contorno"
+                type="number"
+                class="entrada-numero"
+                min="0.5"
+                max="30"
+                step="0.5"
+              />
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="campo-distancia-base">Distância da base (mm)</label>
+              <input
+                id="campo-distancia-base"
+                type="number"
+                class="entrada-numero"
+                min="0.5"
+                max="30"
+                step="0.5"
+              />
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="campo-espessura-base">Espessura da base (mm)</label>
+              <input
+                id="campo-espessura-base"
+                type="number"
+                class="entrada-numero"
+                min="0.4"
+                max="50"
+                step="0.5"
+              />
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="campo-espessura-contorno"
+                >Espessura do contorno (mm)</label
+              >
+              <input
+                id="campo-espessura-contorno"
+                type="number"
+                class="entrada-numero"
+                min="0.4"
+                max="50"
+                step="0.5"
+              />
+            </div>
+
+            <div class="grupo-campo">
+              <label class="rotulo" for="campo-espessura-texto">Espessura do texto (mm)</label>
+              <input
+                id="campo-espessura-texto"
+                type="number"
+                class="entrada-numero"
+                min="0.4"
+                max="50"
+                step="0.5"
+              />
+            </div>
+
+            <div class="grupo-campo-vertical">
+              <label class="rotulo" for="campo-espacamento">Espaçamento entre letras</label>
+              <div class="linha-slider">
+                <input id="campo-espacamento" type="range" class="entrada-slider" />
+                <span id="valor-espacamento" class="valor-slider">1.0</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="cartao">
+            <h2 class="titulo-cartao">Cores da prévia</h2>
+            <div class="lista-cores">
+              <div class="linha-cor">
+                <label class="cor-esquerda" for="cor-base">
+                  <input id="cor-base" type="color" class="cor-input" />
+                  <span class="rotulo">Base</span>
+                </label>
+                <span id="texto-cor-base" class="cor-hex">Rosa #F8B4D1</span>
+              </div>
+
+              <div class="linha-cor">
+                <label class="cor-esquerda" for="cor-contorno">
+                  <input id="cor-contorno" type="color" class="cor-input" />
+                  <span class="rotulo">Contorno</span>
+                </label>
+                <span id="texto-cor-contorno" class="cor-hex">Branco #FFFFFF</span>
+              </div>
+
+              <div class="linha-cor">
+                <label class="cor-esquerda" for="cor-texto">
+                  <input id="cor-texto" type="color" class="cor-input" />
+                  <span class="rotulo">Texto</span>
+                </label>
+                <span id="texto-cor-texto" class="cor-hex">Rosa #F8B4D1</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="nota-rodape-controles">
+            <span>As alterações atualizam a prévia automaticamente</span>
+            <span title="Gira e aproxima na área 3D ao lado">ⓘ</span>
+          </div>
+        </aside>
+
+        <section class="painel-previa" aria-label="Prévia 3D e exportação">
+          <div class="cartao">
+            <div class="cabecalho-previa">
+              <h2 class="titulo-cartao">
+                <span class="icone-roxo" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M12 2 20 6.5v11L12 22l-8-4.5v-11L12 2Z" />
+                    <path d="M12 22V12" />
+                    <path d="m20 6.5-8 5.5-8-5.5" />
+                  </svg>
+                </span>
+                Prévia 3D
+              </h2>
+              <div class="acoes-previa">
+                <button type="button" id="botao-reiniciar-camera" class="botao-pill">
+                  ↻ Reiniciar câmera
+                </button>
+                <button type="button" id="botao-modo-camera" class="botao-pill botao-pill-ativo">
+                  Modo: 3D
+                </button>
+              </div>
+            </div>
+
+            <div id="area-previa-3d" class="area-previa-3d"></div>
+            <div class="dica-controles-3d">
+              Arraste para girar • Roda do mouse para aproximar ou afastar
+            </div>
+          </div>
+
+          <div id="area-mensagens" class="area-mensagens" hidden></div>
+
+          <div class="rodape-exportacao">
+            <div id="resumo-dimensoes" class="resumo-dimensoes">
+              Tamanho final: -- × -- mm • Espessura total: -- mm
+            </div>
+            <div class="acoes-exportacao">
+              <button type="button" id="botao-exportar-zip" class="botao-pacote-zip">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Baixar pacote completo (.zip)
+              </button>
+              <button type="button" id="botao-exportar" class="botao-exportar">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Exportar arquivos para impressão
+              </button>
+              <button type="button" id="botao-exportar-3mf" class="botao-secundario-exportacao">
+                Baixar só .3MF
+              </button>
+            </div>
+          </div>
+          <div class="resumo-conteudo-zip">
+            O pacote completo (.zip) contém: 1 arquivo 3MF completo, 3 arquivos STL separados e
+            LEIA-ME.txt.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal-fontes-pc" class="modal-ajuda-fundo" hidden>
+      <div
+        class="modal-ajuda-cartao"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-fontes-pc"
+      >
+        <div class="modal-ajuda-cabecalho">
+          <h2 id="titulo-fontes-pc">Fontes instaladas no computador</h2>
+          <button
+            type="button"
+            id="fechar-fontes-pc"
+            class="botao-icone"
+            aria-label="Fechar lista de fontes"
+          >
+            ✕
+          </button>
+        </div>
+        <input
+          id="busca-fonte-pc"
+          type="search"
+          class="entrada-texto busca-fonte-pc"
+          placeholder="Buscar fonte pelo nome..."
+          autocomplete="off"
+        />
+        <div id="contador-fontes-pc" class="contador-fontes-pc"></div>
+        <div id="lista-fontes-pc" class="lista-fontes-pc"></div>
+      </div>
+    </div>
+
+    <div id="modal-ajuda" class="modal-ajuda-fundo" hidden>
+      <div
+        class="modal-ajuda-cartao"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-ajuda"
+      >
+        <div class="modal-ajuda-cabecalho">
+          <h2 id="titulo-ajuda">Como gerar um letreiro para impressão</h2>
+          <button type="button" id="fechar-ajuda" class="botao-icone" aria-label="Fechar ajuda">
+            ✕
+          </button>
+        </div>
+        <ol class="modal-ajuda-lista">
+          <li>Digite o nome ou arroba do cliente no campo <strong>Texto do letreiro</strong>.</li>
+          <li>
+            Escolha a largura total desejada em milímetros. A altura é ajustada automaticamente sem
+            esticar as letras.
+          </li>
+          <li>Ajuste as distâncias e espessuras da base, do contorno e do texto, se necessário.</li>
+          <li>
+            Confira a prévia 3D arrastando com o mouse e verifique as dimensões finais abaixo da
+            prévia.
+          </li>
+          <li>
+            Clique em <strong>Exportar arquivos para impressão</strong> para baixar os três arquivos
+            STL separados (<code>01-base</code>, <code>02-contorno</code> e <code>03-texto</code>)
+            já alinhados para o Bambu Studio.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <script type="module" src="/src/principal.ts"></script>
+  </body>
+</html>
